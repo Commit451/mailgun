@@ -3,7 +3,7 @@ package com.commit451.mailgun
 import com.commit451.ehhttp.toSingle
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
-import io.reactivex.Single
+import io.reactivex.rxjava3.core.Single
 import okhttp3.Credentials
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
@@ -57,7 +57,11 @@ class Mailgun private constructor(builder: Builder) {
                     val body = response.body?.source()
                     if (body != null) {
                         val typedResponse = moshi.adapter<SendMessageResponse>(SendMessageResponse::class.java).fromJson(body)
-                        Single.just(typedResponse)
+                        if (typedResponse != null) {
+                            Single.just(typedResponse)
+                        } else {
+                            throw IllegalStateException("Response body could not be parsed")
+                        }
                     } else {
                         throw NullPointerException("Response body was null")
                     }

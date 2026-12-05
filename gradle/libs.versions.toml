@@ -1,0 +1,23 @@
+[versions]
+kotlin = "2.5.0"
+benManesVersions = "0.67.0"
+okhttp = "4.9.3"
+moshi = "1.15.2"
+rxjava3 = "3.1.12"
+ehhttp = "3.0.6"
+junit = "4.13.2"
+guava = "33.4.8-jre"
+
+[libraries]
+okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
+mockwebserver = { module = "com.squareup.okhttp3:mockwebserver", version.ref = "okhttp" }
+moshi = { module = "com.squareup.moshi:moshi", version.ref = "moshi" }
+moshi-kotlin = { module = "com.squareup.moshi:moshi-kotlin", version.ref = "moshi" }
+rxjava3 = { module = "io.reactivex.rxjava3:rxjava", version.ref = "rxjava3" }
+ehhttp = { module = "com.commit451:ehhttp", version.ref = "ehhttp" }
+junit = { module = "junit:junit", version.ref = "junit" }
+guava = { module = "com.google.guava:guava", version.ref = "guava" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+ben-manes-versions = { id = "com.github.ben-manes.versions", version.ref = "benManesVersions" }
