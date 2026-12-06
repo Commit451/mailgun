@@ -1,2 +1,12 @@
 jdk:
   - openjdk17
+before_install:
+  - export JAVA17_HOME="$JAVA_HOME"
+  - sdk install java 25.0.5.1+2-tem
+  - sdk use java 25.0.5.1+2-tem
+install:
+  - >-
+    ./gradlew clean build publishToMavenLocal --no-daemon --max-workers=2 --warning-mode=all
+    -Dorg.gradle.java.installations.fromEnv=JAVA17_HOME
+    "-Dorg.gradle.jvmargs=-Xmx1536m"
+    -Pkotlin.daemon.jvmargs=-Xmx512m
